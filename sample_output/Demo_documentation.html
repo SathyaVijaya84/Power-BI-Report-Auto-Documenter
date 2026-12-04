@@ -1,0 +1,352 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo.pbip - Power BI documentation</title><style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1d2433;--mut:#667085;--line:#e4e7ec;--acc:#2563eb;--acc2:#eef4ff}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 Segoe UI,system-ui,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+nav{position:fixed;top:0;left:0;bottom:0;width:250px;overflow:auto;background:#0f172a;color:#cbd5e1;padding:16px 10px}
+nav h1{font-size:15px;color:#fff;margin:0 6px 4px}nav .sub{font-size:11px;color:#94a3b8;margin:0 6px 14px;word-break:break-all}
+nav .grp{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#64748b;margin:14px 6px 4px}
+nav a{display:flex;justify-content:space-between;color:#cbd5e1;text-decoration:none;padding:4px 8px;border-radius:6px;font-size:13px}
+nav a:hover{background:#1e293b;color:#fff}nav a span{color:#64748b;font-size:11px}
+main{margin-left:250px;padding:24px 32px 80px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 22px}
+h2{margin:0 0 4px;font-size:19px}p.intro{margin:0 0 12px;color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:12px 0}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fbfcfe}.card b{display:block;font-size:22px}
+.card small{color:var(--mut)}.tools{display:flex;gap:8px;align-items:center;margin:0 0 8px}
+.tools input{flex:0 0 280px;padding:6px 10px;border:1px solid var(--line);border-radius:8px}
+.tools .cnt{color:var(--mut);font-size:12px}.wrap{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:12.5px}th{position:sticky;top:0;background:#f1f5f9;text-align:left;z-index:1;cursor:pointer;white-space:nowrap}
+th,td{max-width:420px;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}tr:hover td{background:#fafcff}
+td.pre{white-space:pre-wrap}pre{margin:4px 0 0;background:#0b1020;color:#e2e8f0;padding:10px;border-radius:8px;white-space:pre-wrap;font:12px/1.4 Consolas,monospace;max-width:900px}
+details summary{cursor:pointer;color:var(--acc);font-family:Consolas,monospace;font-size:12px}
+.badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;white-space:nowrap}
+.l1{background:#ecfdf3;color:#067647}.l2{background:#f0f9ff;color:#026aa2}.l3{background:#fffaeb;color:#b54708}.l4{background:#fef3f2;color:#b42318}.l5{background:#b42318;color:#fff}
+.sevHigh{background:#b42318;color:#fff}.sevMedium{background:#fef3f2;color:#b42318}.sevLow{background:#fffaeb;color:#b54708}.sevInfo{background:#f0f9ff;color:#026aa2}
+.note{background:#fffaeb;border:1px solid #fedf89;border-radius:8px;padding:8px 12px;margin:8px 0;color:#7a2e0e}
+ul.narr{margin:6px 0 0 18px;padding:0}.meta td{border:none;padding:2px 12px 2px 0}.meta td:first-child{color:var(--mut)}
+.overall{font-size:15px;margin:6px 0}td.nest{min-width:900px}table.inner{margin:6px 0;border:1px solid var(--line);background:#fbfcfe}
+table.inner th{position:static;cursor:default;background:#eef2f7}.tools button{padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
+.purpose{border-left:4px solid var(--acc);padding:2px 0 2px 12px;margin:14px 0}.purpose h3{margin:0 0 4px;font-size:15px}.purpose p{margin:4px 0}@media print{nav{display:none}main{margin:0}.wrap{max-height:none}}
+</style><script>
+function filt(inp,id){var q=inp.value.toLowerCase(),rows=document.querySelectorAll('#'+id+' tbody tr'),n=0;
+rows.forEach(function(r){var s=r.textContent.toLowerCase().indexOf(q)>=0;r.style.display=s?'':'none';if(s)n++;});
+document.getElementById(id+'_cnt').textContent=n+' rows';}
+function sortT(th){var t=th.closest('table'),i=Array.prototype.indexOf.call(th.parentNode.children,th),b=t.tBodies[0],
+asc=th.dataset.asc!=='1';th.dataset.asc=asc?'1':'0';var r=Array.prototype.slice.call(b.rows);
+r.sort(function(a,c){var x=a.cells[i].textContent.trim(),y=c.cells[i].textContent.trim(),nx=parseFloat(x),ny=parseFloat(y);
+if(!isNaN(nx)&&!isNaN(ny))return asc?nx-ny:ny-nx;return asc?x.localeCompare(y):y.localeCompare(x);});r.forEach(function(e){b.appendChild(e);});}
+</script></head><body>
+<nav><h1>Power BI documentation</h1><div class="sub">Demo.pbip</div><a href="#overview">Overview</a>
+<div class="grp">Data &amp; Power Query</div>
+<a href="#sources">Data sources<span>7</span></a>
+<a href="#parameters">Power Query parameters<span>3</span></a>
+<a href="#queries">Power Query (M) queries<span>10</span></a>
+<a href="#db_objects">Source database objects (schema / table)<span>10</span></a>
+<a href="#sql_tables">SQL tables &amp; attributes<span>5</span></a>
+<a href="#native_sql">Native SQL queries<span>4</span></a>
+<a href="#sql_columns">Native SQL - output columns &amp; lineage<span>13</span></a>
+<div class="grp">Semantic model</div>
+<a href="#tables">Tables<span>6</span></a>
+<a href="#columns">Columns<span>7</span></a>
+<a href="#measures">Measures (DAX)<span>1</span></a>
+<div class="grp">Joins &amp; logic</div>
+<a href="#sql_joins">Native SQL - joins<span>3</span></a>
+<a href="#relationships">Relationships (model joins)<span>1</span></a>
+<a href="#joins">Joins in Power Query &amp; DAX<span>4</span></a>
+<div class="grp">Filters</div>
+<a href="#sql_filters">Native SQL - filters<span>6</span></a>
+<div class="grp">Insights</div>
+<a href="#findings">Findings &amp; recommendations<span>16</span></a>
+<div class="grp">Performance</div>
+<a href="#perf_scorecard">Performance scorecard (which area needs improvement)<span>8</span></a>
+<a href="#perf_plan">Performance optimisation plan<span>10</span></a>
+</nav><main>
+<section id="overview"><h2>Demo.pbip</h2><p class="intro">Generated 2026-12-04 05:01 by PBI Documenter 1.3.0</p>
+<table class="meta">
+<tr><td>File</td><td>examples/demo_project/Demo.pbip</td></tr>
+<tr><td>Input type</td><td>Power BI project (.pbip)</td></tr>
+<tr><td>Model read from</td><td>Demo.SemanticModel/definition (TMDL)</td></tr>
+<tr><td>Report read from</td><td>Not available</td></tr>
+<tr><td>Report format</td><td>-</td></tr>
+</table>
+<div class="cards"><div class="card"><b>6</b><small>Tables</small></div><div class="card"><b>7</b><small>Columns</small></div><div class="card"><b>1</b><small>Measures</small></div><div class="card"><b>1</b><small>Relationships</small></div><div class="card"><b>10</b><small>Queries</small></div><div class="card"><b>4</b><small>Data sources</small></div></div>
+<div class="overall">Overall complexity: <span class="badge l1">★☆☆☆☆ Very Low</span> (1.3 / 5)</div>
+<div class="wrap" style="max-height:none"><table><thead><tr><th>Area</th><th>Rating</th><th>Basis</th></tr></thead><tbody>
+<tr><td>Power Query / data prep</td><td><span class="badge l2">★★☆☆☆ Low</span></td><td>10 queries, 1 merges, 0 appends, 4 native SQL statements</td></tr>
+<tr><td>Semantic model</td><td><span class="badge l1">★☆☆☆☆ Very Low</span></td><td>6 tables, 1 relationships (0 bi-directional, 0 many-to-many), 0 calculated columns</td></tr>
+<tr><td>DAX measures</td><td><span class="badge l1">★☆☆☆☆ Very Low</span></td><td>1 measures, average score 1.3, 0 rated High/Very High</td></tr>
+<tr><td>Performance readiness</td><td><span class="badge l1">★★★★☆ 90 / 100</span></td><td>10 optimisation items (2 P1). Needs improvement: Power Query (refresh)</td></tr>
+</tbody></table></div>
+<h3>Summary</h3><ul class='narr'><li>Data comes from Excel workbook, ODBC (native query), SQL Server / Azure SQL, Snowflake.</li><li>The model has 6 tables: 1 fact table(s) (FactAuth) and 1 dimension(s) (TAT).</li><li>Most complex measures: [Total Auths] (Very Low).</li><li>Performance readiness 90/100. Weakest areas: Power Query (refresh) (68), Data source &amp; native SQL (80), Semantic model (85). See &#x27;Performance optimisation plan&#x27; (10 items, P1 first).</li><li>Review found 4 medium, 2 low, 10 info.</li></ul>
+</section>
+<section id="sources"><h2>Data sources</h2><p class="intro">Every physical source found in Power Query (M), resolved through parameters and query references.</p>
+<div class="tools"><input placeholder="Search this table..." oninput="filt(this,'t_sources')"><span class="cnt" id="t_sources_cnt">7 rows</span></div>
+<div class="wrap"><table id="t_sources"><thead><tr><th onclick="sortT(this)">Query</th><th onclick="sortT(this)">Loaded to table</th><th onclick="sortT(this)">Connector</th><th onclick="sortT(this)">M function</th><th onclick="sortT(this)">Server / path / URL</th><th onclick="sortT(this)">Database</th><th onclick="sortT(this)">Storage mode</th><th onclick="sortT(this)">Native SQL</th></tr></thead><tbody>
+<tr><td>Escalations</td><td>Escalations</td><td>SQL Server / Azure SQL</td><td>Sql.Database</td><td>sql-dev.contoso.local  (parameter ServerName)</td><td>CLAIMS_DW  (parameter DBName)</td><td>import</td><td>Yes</td></tr>
+<tr><td>FactAuth</td><td>FactAuth</td><td>SQL Server / Azure SQL</td><td>Sql.Database</td><td>sql-dev.contoso.local  (parameter ServerName)</td><td>CLAIMS_DW  (parameter DBName)</td><td>import</td><td>Yes</td></tr>
+<tr><td>Legacy</td><td>Legacy</td><td>ODBC (native query)</td><td>Odbc.Query</td><td>dsn=TeradataHist</td><td></td><td>import</td><td>Yes</td></tr>
+<tr><td>Members</td><td>Members</td><td>Snowflake</td><td>Snowflake.Databases</td><td>contoso.snowflakecomputing.com</td><td>ANALYTICS_WH</td><td>directQuery</td><td></td></tr>
+<tr><td>TAT</td><td>TAT</td><td>SQL Server / Azure SQL</td><td>Sql.Database</td><td>sql-dev.contoso.local  (parameter ServerName)</td><td>CLAIMS_DW  (parameter DBName)</td><td>import</td><td>Yes</td></tr>
+<tr><td>Targets</td><td>Targets</td><td>Excel workbook</td><td>Excel.Workbook</td><td>C:\Data\Targets.xlsx</td><td></td><td>import</td><td></td></tr>
+<tr><td>stgProvider</td><td></td><td>SQL Server / Azure SQL</td><td>Sql.Database</td><td>sql-dev.contoso.local  (parameter ServerName)</td><td>CLAIMS_DW  (parameter DBName)</td><td></td><td></td></tr>
+</tbody></table></div></section>
+<section id="parameters"><h2>Power Query parameters</h2><p class="intro">Parameters (IsParameterQuery = true) - typically used for environment switching or incremental refresh.</p>
+<div class="tools"><input placeholder="Search this table..." oninput="filt(this,'t_parameters')"><span class="cnt" id="t_parameters_cnt">3 rows</span></div>
+<div class="wrap"><table id="t_parameters"><thead><tr><th onclick="sortT(this)">Parameter</th><th onclick="sortT(this)">Current value</th></tr></thead><tbody>
+<tr><td>ServerName</td><td>sql-dev.contoso.local</td></tr>
+<tr><td>DBName</td><td>CLAIMS_DW</td></tr>
+<tr><td>StartDate</td><td>2024-01-01</td></tr>
+</tbody></table></div></section>
+<section id="queries"><h2>Power Query (M) queries</h2><p class="intro">All queries with their applied steps, transformations, native SQL and full M code.</p>
+<div class="tools"><input placeholder="Search this table..." oninput="filt(this,'t_queries')"><span class="cnt" id="t_queries_cnt">10 rows</span></div>
+<div class="wrap"><table id="t_queries"><thead><tr><th onclick="sortT(this)">Query</th><th onclick="sortT(this)">Kind</th><th onclick="sortT(this)">Loads to table</th><th onclick="sortT(this)">Storage mode</th><th onclick="sortT(this)">Sources</th><th onclick="sortT(this)">References queries</th><th onclick="sortT(this)">Steps</th><th onclick="sortT(this)">Transformations</th><th onclick="sortT(this)">Applied steps</th><th onclick="sortT(this)">Database objects</th><th onclick="sortT(this)">Native SQL</th><th onclick="sortT(this)">M code</th></tr></thead><tbody>
+<tr><td>Escalations</td><td>Loaded table</td><td>Escalations</td><td>import</td><td>SQL Server / Azure SQL: sql-dev.contoso.local  (parameter ServerName)</td><td>DBName, ServerName</td><td>1</td><td></td><td><code>Source  →  Sql.Database</code></td><td>dbo.usp_GetEscalations</td><td><code>EXEC dbo.usp_GetEscalations @From = &#x27;2024-01-01&#x27;, @Region = &#x27;EAST&#x27;</code></td><td><details><summary>let</summary><pre>let
+    Source = Sql.Database(ServerName, DBName, [Query=&quot;EXEC dbo.usp_GetEscalations @From = &#x27;2024-01-01&#x27;, @Region = &#x27;EAST&#x27;&quot;])
+in
+    Source</pre></details></td></tr>
+<tr><td>FactAuth</td><td>Loaded table</td><td>FactAuth</td><td>import</td><td>SQL Server / Azure SQL: sql-dev.contoso.local  (parameter ServerName)</td><td>DBName, ServerName, StartDate, stgProvider</td><td>4</td><td>Merge (join), Expand</td><td><details><summary>SqlText → (expression)</summary><pre>SqlText  →  (expression)
+Source  →  Sql.Database
+Merged  →  Table.NestedJoin
+Expanded  →  Table.ExpandTableColumn</pre></details></td><td>pa.Authorization, ref.StatusCode</td><td><details><summary>SELECT a.AuthID, a.MemberID, a.ProviderID, a.ReceivedDate, a.Status, …</summary><pre>SELECT a.AuthID, a.MemberID, a.ProviderID, a.ReceivedDate, a.Status, s.StatusDesc AS [Status Desc]
+FROM pa.Authorization a WITH (NOLOCK)
+LEFT JOIN ref.StatusCode s ON s.StatusCode = a.Status
+WHERE a.ReceivedDate &gt;= &#x27;2024-01-01&#x27; AND s.IsFinal = 1</pre></details></td><td><details><summary>let</summary><pre>let
+    SqlText = &quot;SELECT a.AuthID, a.MemberID, a.ProviderID, a.ReceivedDate, a.Status, s.StatusDesc AS [Status Desc]#(lf)&quot; &amp;
+              &quot;FROM pa.Authorization a WITH (NOLOCK)#(lf)&quot; &amp;
+              &quot;LEFT JOIN ref.StatusCode s ON s.StatusCode = a.Status#(lf)&quot; &amp;
+              &quot;WHERE a.ReceivedDate &gt;= &#x27;&quot; &amp; StartDate &amp; &quot;&#x27; AND s.IsFinal = 1&quot;,
+    Source = Sql.Database(ServerName, DBName, [Query=SqlText, CommandTimeout=#duration(0,0,10,0)]),
+    Merged = Table.NestedJoin(Source, {&quot;ProviderID&quot;}, stgProvider, {&quot;ProviderID&quot;}, &quot;Prov&quot;, JoinKind.LeftOuter),
+    Expanded = Table.ExpandTableColumn(Merged, &quot;Prov&quot;, {&quot;ProviderName&quot;}, {&quot;ProviderName&quot;})
+in
+    Expanded</pre></details></td></tr>
+<tr><td>Legacy</td><td>Loaded table</td><td>Legacy</td><td>import</td><td>ODBC (native query): dsn=TeradataHist</td><td></td><td>1</td><td></td><td><code>Source  →  Odbc.Query</code></td><td>pa_hist.legacy_codes, pa_hist.code_map</td><td><details><summary>select l.code, l.descr, count(*) cnt from pa_hist.legacy_codes l, pa_…</summary><pre>select l.code, l.descr, count(*) cnt from pa_hist.legacy_codes l, pa_hist.code_map m where l.code = m.code group by l.code, l.descr order by 1</pre></details></td><td><details><summary>let</summary><pre>let
+    Source = Odbc.Query(&quot;dsn=TeradataHist&quot;, &quot;select l.code, l.descr, count(*) cnt from pa_hist.legacy_codes l, pa_hist.code_map m where l.code = m.code group by l.code, l.descr order by 1&quot;)
+in
+    Source</pre></details></td></tr>
+<tr><td>Members</td><td>Loaded table</td><td>Members</td><td>directQuery</td><td>Snowflake: contoso.snowflakecomputing.com</td><td></td><td>4</td><td></td><td><details><summary>Source → Snowflake.Databases</summary><pre>Source  →  Snowflake.Databases
+DB  →  (expression)
+Sch  →  (expression)
+Tbl  →  (expression)</pre></details></td><td>CORE.DIM_MEMBER</td><td></td><td><details><summary>let</summary><pre>let
+    Source = Snowflake.Databases(&quot;contoso.snowflakecomputing.com&quot;, &quot;ANALYTICS_WH&quot;),
+    DB = Source{[Name=&quot;MEMBER_DB&quot;,Kind=&quot;Database&quot;]}[Data],
+    Sch = DB{[Name=&quot;CORE&quot;,Kind=&quot;Schema&quot;]}[Data],
+    Tbl = Sch{[Name=&quot;DIM_MEMBER&quot;,Kind=&quot;Table&quot;]}[Data]
+in
+    Tbl</pre></details></td></tr>
+<tr><td>TAT</td><td>Loaded table</td><td>TAT</td><td>import</td><td>SQL Server / Azure SQL: sql-dev.contoso.local  (parameter ServerName)</td><td>DBName, ServerName</td><td>2</td><td>Native query</td><td><details><summary>Source → Sql.Database</summary><pre>Source  →  Sql.Database
+Result  →  Value.NativeQuery</pre></details></td><td>pa.Decision, pa.Authorization</td><td><details><summary>WITH d AS (</summary><pre>WITH d AS (
+  SELECT AuthID, DATEDIFF(hour, ReceivedDate, DecisionDate) AS TAT_Hrs, Urgency
+  FROM pa.Decision WHERE Decision IS NOT NULL
+), agg AS (
+  SELECT Urgency, AVG(TAT_Hrs) AS AvgTAT, COUNT(*) AS N FROM d GROUP BY Urgency HAVING COUNT(*) &gt; 10
+)
+SELECT d.AuthID, d.TAT_Hrs, CASE WHEN d.TAT_Hrs &gt; agg.AvgTAT THEN &#x27;Above avg&#x27; ELSE &#x27;Below avg&#x27; END AS TAT_Band,
+  RANK() OVER (PARTITION BY d.Urgency ORDER BY d.TAT_Hrs DESC) AS TAT_Rank
+FROM d INNER JOIN agg ON agg.Urgency = d.Urgency
+UNION
+SELECT AuthID, NULL, &#x27;Pending&#x27;, NULL FROM pa.Authorization WHERE Status = &#x27;P&#x27;</pre></details></td><td><details><summary>let</summary><pre>let
+    Source = Sql.Database(ServerName, DBName),
+    Result = Value.NativeQuery(Source, &quot;WITH d AS (#(lf)  SELECT AuthID, DATEDIFF(hour, ReceivedDate, DecisionDate) AS TAT_Hrs, Urgency#(lf)  FROM pa.Decision WHERE Decision IS NOT NULL#(lf)), agg AS (#(lf)  SELECT Urgency, AVG(TAT_Hrs) AS AvgTAT, COUNT(*) AS N FROM d GROUP BY Urgency HAVING COUNT(*) &gt; 10#(lf))#(lf)SELECT d.AuthID, d.TAT_Hrs, CASE WHEN d.TAT_Hrs &gt; agg.AvgTAT THEN &#x27;Above avg&#x27; ELSE &#x27;Below avg&#x27; END AS TAT_Band,#(lf)  RANK() OVER (PARTITION BY d.Urgency ORDER BY d.TAT_Hrs DESC) AS TAT_Rank#(lf)FROM d INNER JOIN agg ON agg.Urgency = d.Urgency#(lf)UNION#(lf)SELECT AuthID, NULL, &#x27;Pending&#x27;, NULL FROM pa.Authorization WHERE Status = &#x27;P&#x27;&quot;, null, [EnableFolding=true])
+in
+    Result</pre></details></td></tr>
+<tr><td>Targets</td><td>Loaded table</td><td>Targets</td><td>import</td><td>Excel workbook: C:\Data\Targets.xlsx</td><td></td><td>2</td><td></td><td><details><summary>Source → Excel.Workbook</summary><pre>Source  →  Excel.Workbook
+Sheet  →  (expression)</pre></details></td><td>Targets</td><td></td><td><details><summary>let</summary><pre>let
+    Source = Excel.Workbook(File.Contents(&quot;C:\Data\Targets.xlsx&quot;), null, true),
+    Sheet = Source{[Item=&quot;Targets&quot;,Kind=&quot;Sheet&quot;]}[Data]
+in
+    Sheet</pre></details></td></tr>
+<tr><td>ServerName</td><td>Parameter</td><td></td><td></td><td></td><td></td><td>0</td><td></td><td></td><td></td><td></td><td><details><summary>&quot;sql-dev.contoso.local&quot; meta [IsParameterQuery=true, Type=&quot;Text&quot;, IsP…</summary><pre>&quot;sql-dev.contoso.local&quot; meta [IsParameterQuery=true, Type=&quot;Text&quot;, IsParameterQueryRequired=true]</pre></details></td></tr>
+<tr><td>DBName</td><td>Parameter</td><td></td><td></td><td></td><td></td><td>0</td><td></td><td></td><td></td><td></td><td><code>&quot;CLAIMS_DW&quot; meta [IsParameterQuery=true, Type=&quot;Text&quot;, IsParameterQueryRequired=true]</code></td></tr>
+<tr><td>StartDate</td><td>Parameter</td><td></td><td></td><td></td><td></td><td>0</td><td></td><td></td><td></td><td></td><td><code>&quot;2024-01-01&quot; meta [IsParameterQuery=true, Type=&quot;Text&quot;, IsParameterQueryRequired=true]</code></td></tr>
+<tr><td>stgProvider</td><td>Not loaded / staging</td><td></td><td></td><td>SQL Server / Azure SQL: sql-dev.contoso.local  (parameter ServerName)</td><td>DBName, ServerName</td><td>4</td><td>Row filter</td><td><details><summary>Source → Sql.Database</summary><pre>Source  →  Sql.Database
+dbo_DimProvider  →  (expression)
+Item  →  (expression)
+Filtered Rows  →  Table.SelectRows</pre></details></td><td>dbo.DimProvider</td><td></td><td><details><summary>let</summary><pre>let
+    Source = Sql.Database(ServerName, DBName),
+    dbo_DimProvider = Source{[Schema=&quot;dbo&quot;,Item=&quot;DimProvider&quot;]}[Data],
+    #&quot;Filtered Rows&quot; = Table.SelectRows(dbo_DimProvider, each [IsActive] = 1)
+in
+    #&quot;Filtered Rows&quot;</pre></details></td></tr>
+</tbody></table></div></section>
+<section id="db_objects"><h2>Source database objects (schema / table)</h2><p class="intro">Every database object (schema.table / view / procedure / Excel sheet) read by Power Query - from navigation steps in Transform Data and from the FROM/JOIN clauses of native SQL.</p>
+<div class="tools"><input placeholder="Search this table..." oninput="filt(this,'t_db_objects')"><span class="cnt" id="t_db_objects_cnt">10 rows</span></div>
+<div class="wrap"><table id="t_db_objects"><thead><tr><th onclick="sortT(this)">Query</th><th onclick="sortT(this)">Loads to table</th><th onclick="sortT(this)">Connector</th><th onclick="sortT(this)">Server</th><th onclick="sortT(this)">Database</th><th onclick="sortT(this)">Schema</th><th onclick="sortT(this)">Object</th><th onclick="sortT(this)">Object type</th><th onclick="sortT(this)">Alias</th><th onclick="sortT(this)">Accessed via</th><th onclick="sortT(this)">Table hints</th></tr></thead><tbody>
+<tr><td>Escalations</td><td>Escalations</td><td>SQL Server / Azure SQL</td><td>sql-dev.contoso.local  (parameter ServerName)</td><td>CLAIMS_DW  (parameter DBName)</td><td>dbo</td><td>usp_GetEscalations</td><td>Stored procedure</td><td></td><td>Native SQL - EXEC</td><td></td></tr>
+<tr><td>FactAuth</td><td>FactAuth</td><td>SQL Server / Azure SQL</td><td>sql-dev.contoso.local  (parameter ServerName)</td><td>CLAIMS_DW  (parameter DBName)</td><td>pa</td><td>Authorization</td><td>Table/View</td><td>a</td><td>Native SQL - FROM (Main query)</td><td>NOLOCK</td></tr>
+<tr><td>FactAuth</td><td>FactAuth</td><td>SQL Server / Azure SQL</td><td>sql-dev.contoso.local  (parameter ServerName)</td><td>CLAIMS_DW  (parameter DBName)</td><td>ref</td><td>StatusCode</td><td>Table/View</td><td>s</td><td>Native SQL - LEFT JOIN (Main query)</td><td></td></tr>
+<tr><td>Legacy</td><td>Legacy</td><td>ODBC (native query)</td><td>dsn=TeradataHist</td><td></td><td>pa_hist</td><td>legacy_codes</td><td>Table/View</td><td>l</td><td>Native SQL - FROM (Main query)</td><td></td></tr>
+<tr><td>Legacy</td><td>Legacy</td><td>ODBC (native query)</td><td>dsn=TeradataHist</td><td></td><td>pa_hist</td><td>code_map</td><td>Table/View</td><td>m</td><td>Native SQL - FROM (comma join) (Main query)</td><td></td></tr>
+<tr><td>Members</td><td>Members</td><td>Snowflake</td><td>contoso.snowflakecomputing.com</td><td>MEMBER_DB</td><td>CORE</td><td>DIM_MEMBER</td><td>Table</td><td></td><td>Navigation (query can fold)</td><td></td></tr>
+<tr><td>TAT</td><td>TAT</td><td>SQL Server / Azure SQL</td><td>sql-dev.contoso.local  (parameter ServerName)</td><td>CLAIMS_DW  (parameter DBName)</td><td>pa</td><td>Decision</td><td>Table/View</td><td></td><td>Native SQL - FROM (CTE d)</td><td></td></tr>
+<tr><td>TAT</td><td>TAT</td><td>SQL Server / Azure SQL</td><td>sql-dev.contoso.local  (parameter ServerName)</td><td>CLAIMS_DW  (parameter DBName)</td><td>pa</td><td>Authorization</td><td>Table/View</td><td></td><td>Native SQL - FROM (Main query (part 2))</td><td></td></tr>
+<tr><td>Targets</td><td>Targets</td><td>Excel workbook</td><td>C:\Data\Targets.xlsx</td><td></td><td></td><td>Targets</td><td>Sheet</td><td></td><td>Navigation (query can fold)</td><td></td></tr>
+<tr><td>stgProvider</td><td></td><td>SQL Server / Azure SQL</td><td>sql-dev.contoso.local  (parameter ServerName)</td><td>CLAIMS_DW  (parameter DBName)</td><td>dbo</td><td>DimProvider</td><td>Table/View</td><td></td><td>Navigation (query can fold)</td><td></td></tr>
+</tbody></table></div></section>
+<section id="sql_tables"><h2>SQL tables &amp; attributes</h2><p class="intro">Every distinct table / view referenced in native SQL (across all queries). Expand a table to see each attribute (column) the SQL takes from it, how it is used (selected, join key, filter, group by, sort, calculation), the name it is returned as and the model column it lands in.</p>
+<div class="tools"><input placeholder="Search this table..." oninput="filt(this,'t_sql_tables')"><button onclick="document.querySelectorAll('#t_sql_tables td.nest details').forEach(function(d){d.open=!d.open})">Expand / collapse all</button><span class="cnt" id="t_sql_tables_cnt">5 rows</span></div>
+<div class="wrap"><table id="t_sql_tables"><thead><tr><th onclick="sortT(this)">Database</th><th onclick="sortT(this)">Schema</th><th onclick="sortT(this)">Table / view</th><th onclick="sortT(this)">Object type</th><th onclick="sortT(this)">Attributes</th><th onclick="sortT(this)">Attribute details</th><th onclick="sortT(this)">Used by queries</th><th onclick="sortT(this)">Aliases in SQL</th><th onclick="sortT(this)">Table hints</th><th onclick="sortT(this)">Connector</th><th onclick="sortT(this)">Server</th></tr></thead><tbody>
+<tr><td></td><td>pa_hist</td><td>code_map</td><td>Table/View</td><td>1</td><td class="nest"><details><summary>Show 1 attributes</summary><table class="inner"><thead><tr><th>Attribute</th><th>How it is used</th><th>Returned as</th><th>Lands in model column</th><th>Query</th><th>Where in SQL</th><th>Details</th></tr></thead><tbody><tr><td>code</td><td>Filter (WHERE)</td><td></td><td></td><td>Legacy</td><td>Main query</td><td>l.code = m.code</td></tr></tbody></table></details></td><td>Legacy</td><td>m</td><td></td><td>ODBC (native query)</td><td>dsn=TeradataHist</td></tr>
+<tr><td></td><td>pa_hist</td><td>legacy_codes</td><td>Table/View</td><td>2</td><td class="nest"><details><summary>Show 2 attributes</summary><table class="inner"><thead><tr><th>Attribute</th><th>How it is used</th><th>Returned as</th><th>Lands in model column</th><th>Query</th><th>Where in SQL</th><th>Details</th></tr></thead><tbody><tr><td>code</td><td>Selected, Filter (WHERE), Group by, Returned to Power BI</td><td>code</td><td>Legacy[Code]</td><td>Legacy</td><td>Main query</td><td class="pre">as code
+l.code = m.code
+l.code</td></tr><tr><td>descr</td><td>Selected, Group by, Returned to Power BI</td><td>descr</td><td></td><td>Legacy</td><td>Main query</td><td class="pre">as descr
+l.descr</td></tr></tbody></table></details></td><td>Legacy</td><td>l</td><td></td><td>ODBC (native query)</td><td>dsn=TeradataHist</td></tr>
+<tr><td>CLAIMS_DW  (parameter DBName)</td><td>pa</td><td>Authorization</td><td>Table/View</td><td>5</td><td class="nest"><details><summary>Show 5 attributes</summary><table class="inner"><thead><tr><th>Attribute</th><th>How it is used</th><th>Returned as</th><th>Lands in model column</th><th>Query</th><th>Where in SQL</th><th>Details</th></tr></thead><tbody><tr><td>AuthID</td><td>Selected, Returned to Power BI</td><td>AuthID</td><td>FactAuth[AuthID]</td><td>FactAuth, TAT</td><td>Main query, Main query (part 2)</td><td>as AuthID</td></tr><tr><td>MemberID</td><td>Selected, Returned to Power BI</td><td>MemberID</td><td></td><td>FactAuth</td><td>Main query</td><td>as MemberID</td></tr><tr><td>ProviderID</td><td>Selected, Returned to Power BI</td><td>ProviderID</td><td>FactAuth[ProviderID]</td><td>FactAuth</td><td>Main query</td><td>as ProviderID</td></tr><tr><td>ReceivedDate</td><td>Selected, Filter (WHERE), Returned to Power BI</td><td>ReceivedDate</td><td></td><td>FactAuth</td><td>Main query</td><td class="pre">as ReceivedDate
+a.ReceivedDate &gt;= &#x27;2024-01-01&#x27;</td></tr><tr><td>Status</td><td>Selected, Join key, Returned to Power BI, Filter (WHERE)</td><td>Status</td><td></td><td>FactAuth, TAT</td><td>Main query, Main query (part 2)</td><td class="pre">as Status
+LEFT JOIN ref.StatusCode ON s.StatusCode = a.Status
+Status = &#x27;P&#x27;</td></tr></tbody></table></details></td><td>FactAuth, TAT</td><td>a</td><td>NOLOCK</td><td>SQL Server / Azure SQL</td><td>sql-dev.contoso.local  (parameter ServerName)</td></tr>
+<tr><td>CLAIMS_DW  (parameter DBName)</td><td>pa</td><td>Decision</td><td>Table/View</td><td>4</td><td class="nest"><details><summary>Show 4 attributes</summary><table class="inner"><thead><tr><th>Attribute</th><th>How it is used</th><th>Returned as</th><th>Lands in model column</th><th>Query</th><th>Where in SQL</th><th>Details</th></tr></thead><tbody><tr><td>AuthID</td><td>Selected, Returned to Power BI</td><td>AuthID</td><td>TAT[AuthID]</td><td>TAT</td><td>CTE d, Main query (part 1)</td><td>as AuthID</td></tr><tr><td>DecisionDate</td><td>Used in calculation, Feeds calculated output</td><td>TAT_Hrs, TAT_Band, TAT_Rank</td><td></td><td>TAT</td><td>CTE d, Main query (part 1)</td><td>TAT_Hrs = DATEDIFF(hour, ReceivedDate, DecisionDate)</td></tr><tr><td>ReceivedDate</td><td>Used in calculation, Feeds calculated output</td><td>TAT_Hrs, TAT_Band, TAT_Rank</td><td></td><td>TAT</td><td>CTE d, Main query (part 1)</td><td>TAT_Hrs = DATEDIFF(hour, ReceivedDate, DecisionDate)</td></tr><tr><td>Urgency</td><td>Selected, Feeds calculated output</td><td>TAT_Rank</td><td></td><td>TAT</td><td>CTE d, Main query (part 1)</td><td>as Urgency</td></tr></tbody></table></details></td><td>TAT</td><td></td><td></td><td>SQL Server / Azure SQL</td><td>sql-dev.contoso.local  (parameter ServerName)</td></tr>
+<tr><td>CLAIMS_DW  (parameter DBName)</td><td>ref</td><td>StatusCode</td><td>Table/View</td><td>3</td><td class="nest"><details><summary>Show 3 attributes</summary><table class="inner"><thead><tr><th>Attribute</th><th>How it is used</th><th>Returned as</th><th>Lands in model column</th><th>Query</th><th>Where in SQL</th><th>Details</th></tr></thead><tbody><tr><td>IsFinal</td><td>Filter (WHERE)</td><td></td><td></td><td>FactAuth</td><td>Main query</td><td>s.IsFinal = 1</td></tr><tr><td>StatusCode</td><td>Join key</td><td></td><td></td><td>FactAuth</td><td>Main query</td><td>LEFT JOIN ref.StatusCode ON s.StatusCode = a.Status</td></tr><tr><td>StatusDesc</td><td>Selected, Returned to Power BI</td><td>Status Desc</td><td></td><td>FactAuth</td><td>Main query</td><td>as Status Desc</td></tr></tbody></table></details></td><td>FactAuth</td><td>s</td><td></td><td>SQL Server / Azure SQL</td><td>sql-dev.contoso.local  (parameter ServerName)</td></tr>
+</tbody></table></div></section>
+<section id="native_sql"><h2>Native SQL queries</h2><p class="intro">Each SQL statement written inside Transform Data (Sql.Database [Query=], Value.NativeQuery, ODBC/OLE DB), decomposed into tables, joins, filters, grouping, columns and logic, with a complexity rating and review notes.</p>
+<div class="tools"><input placeholder="Search this table..." oninput="filt(this,'t_native_sql')"><span class="cnt" id="t_native_sql_cnt">4 rows</span></div>
+<div class="wrap"><table id="t_native_sql"><thead><tr><th onclick="sortT(this)">Query</th><th onclick="sortT(this)">Loads to table</th><th onclick="sortT(this)">Connector</th><th onclick="sortT(this)">Server</th><th onclick="sortT(this)">Database</th><th onclick="sortT(this)">Passed via</th><th onclick="sortT(this)">Statement(s)</th><th onclick="sortT(this)">Complexity</th><th onclick="sortT(this)">Score</th><th onclick="sortT(this)">Logic summary</th><th onclick="sortT(this)">Tables / views</th><th onclick="sortT(this)">Joins</th><th onclick="sortT(this)">CTEs</th><th onclick="sortT(this)">Subqueries</th><th onclick="sortT(this)">Output columns</th><th onclick="sortT(this)">Filters (WHERE / HAVING)</th><th onclick="sortT(this)">Group by</th><th onclick="sortT(this)">Order by</th><th onclick="sortT(this)">Set operations</th><th onclick="sortT(this)">CASE expressions</th><th onclick="sortT(this)">Window functions</th><th onclick="sortT(this)">Functions used</th><th onclick="sortT(this)">Parameters / dynamic parts</th><th onclick="sortT(this)">Issues</th><th onclick="sortT(this)">SQL (formatted)</th></tr></thead><tbody>
+<tr><td>Escalations</td><td>Escalations</td><td>SQL Server / Azure SQL</td><td>sql-dev.contoso.local  (parameter ServerName)</td><td>CLAIMS_DW  (parameter DBName)</td><td>Sql.Database [Query=...]</td><td>EXEC dbo.usp_GetEscalations</td><td><span class="badge l2">★★☆☆☆ Low</span></td><td>3</td><td>Executes stored procedure dbo.usp_GetEscalations - the logic lives in the database.</td><td></td><td>0</td><td></td><td>0</td><td>0</td><td></td><td></td><td></td><td></td><td>0</td><td>0</td><td></td><td class="pre">@From
+@Region</td><td>[Medium] Stored procedure call (dbo.usp_GetEscalations) - its logic is NOT visible in Power BI; document it from the database</td><td><code>EXEC dbo.usp_GetEscalations @From = &#x27;2024-01-01&#x27;, @Region = &#x27;EAST&#x27;</code></td></tr>
+<tr><td>FactAuth</td><td>FactAuth</td><td>SQL Server / Azure SQL</td><td>sql-dev.contoso.local  (parameter ServerName)</td><td>CLAIMS_DW  (parameter DBName)</td><td>Sql.Database [Query=...]</td><td>SELECT</td><td><span class="badge l1">★☆☆☆☆ Very Low</span></td><td>2.2</td><td>Returns 6 column(s) from pa.Authorization (a); LEFT JOIN ref.StatusCode AS s ON s.StatusCode = a.Status; filtered where a.ReceivedDate &gt;= &#x27;2024-01-01&#x27; AND s.IsFinal = 1.</td><td>pa.Authorization, ref.StatusCode</td><td>1</td><td></td><td>0</td><td>6</td><td class="pre">[Main query] WHERE: a.ReceivedDate &gt;= &#x27;2024-01-01&#x27;
+[Main query] WHERE: s.IsFinal = 1</td><td></td><td></td><td></td><td>0</td><td>0</td><td></td><td>StartDate = 2024-01-01</td><td class="pre">[Medium] NOLOCK / READ UNCOMMITTED - can return dirty or duplicate rows
+[Medium] LEFT JOIN to &#x27;s&#x27; is turned into an INNER JOIN by WHERE s.IsFinal = 1 - move the condition into the ON clause if unmatched rows must be kept</td><td><details><summary>SELECT a.AuthID, a.MemberID, a.ProviderID, a.ReceivedDate, a.Status, …</summary><pre>SELECT a.AuthID, a.MemberID, a.ProviderID, a.ReceivedDate, a.Status, s.StatusDesc AS [Status Desc]
+FROM pa.Authorization a WITH (NOLOCK)
+LEFT JOIN ref.StatusCode s ON s.StatusCode = a.Status
+WHERE a.ReceivedDate &gt;= &#x27;2024-01-01&#x27; AND s.IsFinal = 1</pre></details></td></tr>
+<tr><td>Legacy</td><td>Legacy</td><td>ODBC (native query)</td><td>dsn=TeradataHist</td><td></td><td>Odbc.Query</td><td>SELECT</td><td><span class="badge l1">★☆☆☆☆ Very Low</span></td><td>2.6</td><td>Returns 3 column(s) from pa_hist.legacy_codes (l); Comma join (implicit - condition in WHERE) pa_hist.code_map AS m; filtered where l.code = m.code; grouped by l.code, l.descr.</td><td>pa_hist.legacy_codes, pa_hist.code_map</td><td>1</td><td></td><td>0</td><td>3</td><td>[Main query] WHERE: l.code = m.code</td><td class="pre">Main query: l.code
+Main query: l.descr</td><td>1</td><td></td><td>0</td><td>0</td><td>COUNT</td><td></td><td class="pre">[Low] Old-style comma joins - join conditions live in WHERE; rewrite with explicit JOIN ... ON
+[Info] ORDER BY in an import query has no effect on the model - remove to save database work</td><td><details><summary>select l.code, l.descr, count(*) cnt</summary><pre>select l.code, l.descr, count(*) cnt
+FROM pa_hist.legacy_codes l, pa_hist.code_map m
+WHERE l.code = m.code
+GROUP BY l.code, l.descr
+ORDER BY 1</pre></details></td></tr>
+<tr><td>TAT</td><td>TAT</td><td>SQL Server / Azure SQL</td><td>sql-dev.contoso.local  (parameter ServerName)</td><td>CLAIMS_DW  (parameter DBName)</td><td>Value.NativeQuery</td><td>WITH</td><td><span class="badge l3">★★★☆☆ Medium</span></td><td>8</td><td>Returns 4 column(s) from d, pa.Authorization; INNER JOIN agg ON agg.Urgency = d.Urgency; filtered where Status = &#x27;P&#x27;; built on CTE(s): d, agg; combined with UNION.</td><td>pa.Decision, pa.Authorization</td><td>1</td><td>d, agg</td><td>0</td><td>4</td><td class="pre">[CTE d] WHERE: Decision IS NOT NULL
+[CTE agg] HAVING: COUNT(*) &gt; 10
+[Main query (part 2)] WHERE: Status = &#x27;P&#x27;</td><td>CTE agg: Urgency</td><td></td><td>UNION</td><td>1</td><td>1</td><td>COUNT x2, DATEDIFF, AVG, RANK</td><td></td><td>[Info] UNION (without ALL) removes duplicates - use UNION ALL if duplicates are impossible (faster)</td><td><details><summary>WITH d AS (</summary><pre>WITH d AS (
+  SELECT AuthID, DATEDIFF(hour, ReceivedDate, DecisionDate) AS TAT_Hrs, Urgency
+  FROM pa.Decision WHERE Decision IS NOT NULL
+), agg AS (
+  SELECT Urgency, AVG(TAT_Hrs) AS AvgTAT, COUNT(*) AS N FROM d GROUP BY Urgency HAVING COUNT(*) &gt; 10
+)
+SELECT d.AuthID, d.TAT_Hrs, CASE WHEN d.TAT_Hrs &gt; agg.AvgTAT THEN &#x27;Above avg&#x27; ELSE &#x27;Below avg&#x27; END AS TAT_Band,
+  RANK() OVER (PARTITION BY d.Urgency ORDER BY d.TAT_Hrs DESC) AS TAT_Rank
+FROM d INNER JOIN agg ON agg.Urgency = d.Urgency
+UNION
+SELECT AuthID, NULL, &#x27;Pending&#x27;, NULL FROM pa.Authorization WHERE Status = &#x27;P&#x27;</pre></details></td></tr>
+</tbody></table></div></section>
+<section id="sql_columns"><h2>Native SQL - output columns &amp; lineage</h2><p class="intro">Every column returned by native SQL: its expression, logic type and the base table columns it comes from (resolved through CTEs and derived tables).</p>
+<div class="tools"><input placeholder="Search this table..." oninput="filt(this,'t_sql_columns')"><span class="cnt" id="t_sql_columns_cnt">13 rows</span></div>
+<div class="wrap"><table id="t_sql_columns"><thead><tr><th onclick="sortT(this)">Query</th><th onclick="sortT(this)">Output column</th><th onclick="sortT(this)">Logic type</th><th onclick="sortT(this)">SQL expression</th><th onclick="sortT(this)">Direct source</th><th onclick="sortT(this)">Base table column(s)</th></tr></thead><tbody>
+<tr><td>FactAuth</td><td>AuthID</td><td>Direct column</td><td>a.AuthID</td><td>pa.Authorization.AuthID</td><td>pa.Authorization.AuthID</td></tr>
+<tr><td>FactAuth</td><td>MemberID</td><td>Direct column</td><td>a.MemberID</td><td>pa.Authorization.MemberID</td><td>pa.Authorization.MemberID</td></tr>
+<tr><td>FactAuth</td><td>ProviderID</td><td>Direct column</td><td>a.ProviderID</td><td>pa.Authorization.ProviderID</td><td>pa.Authorization.ProviderID</td></tr>
+<tr><td>FactAuth</td><td>ReceivedDate</td><td>Direct column</td><td>a.ReceivedDate</td><td>pa.Authorization.ReceivedDate</td><td>pa.Authorization.ReceivedDate</td></tr>
+<tr><td>FactAuth</td><td>Status</td><td>Direct column</td><td>a.Status</td><td>pa.Authorization.Status</td><td>pa.Authorization.Status</td></tr>
+<tr><td>FactAuth</td><td>Status Desc</td><td>Direct column</td><td>s.StatusDesc</td><td>ref.StatusCode.StatusDesc</td><td>ref.StatusCode.StatusDesc</td></tr>
+<tr><td>Legacy</td><td>code</td><td>Direct column</td><td>l.code</td><td>pa_hist.legacy_codes.code</td><td>pa_hist.legacy_codes.code</td></tr>
+<tr><td>Legacy</td><td>descr</td><td>Direct column</td><td>l.descr</td><td>pa_hist.legacy_codes.descr</td><td>pa_hist.legacy_codes.descr</td></tr>
+<tr><td>Legacy</td><td>cnt</td><td>Aggregate</td><td>count(*)</td><td></td><td></td></tr>
+<tr><td>TAT</td><td>AuthID</td><td>Direct column</td><td>d.AuthID</td><td>d.AuthID</td><td>pa.Decision.AuthID</td></tr>
+<tr><td>TAT</td><td>TAT_Hrs</td><td>Direct column</td><td>d.TAT_Hrs</td><td>d.TAT_Hrs</td><td>pa.Decision.ReceivedDate, pa.Decision.DecisionDate</td></tr>
+<tr><td>TAT</td><td>TAT_Band</td><td>CASE logic</td><td>CASE WHEN d.TAT_Hrs &gt; agg.AvgTAT THEN &#x27;Above avg&#x27; ELSE &#x27;Below avg&#x27; END</td><td>d.TAT_Hrs, agg.AvgTAT</td><td>pa.Decision.ReceivedDate, pa.Decision.DecisionDate</td></tr>
+<tr><td>TAT</td><td>TAT_Rank</td><td>Window calculation</td><td>RANK() OVER (PARTITION BY d.Urgency ORDER BY d.TAT_Hrs DESC)</td><td>d.Urgency, d.TAT_Hrs</td><td>pa.Decision.Urgency, pa.Decision.ReceivedDate, pa.Decision.DecisionDate</td></tr>
+</tbody></table></div></section>
+<section id="tables"><h2>Tables</h2><p class="intro">Tables with their role in the star schema, storage mode and upstream source.</p>
+<div class="tools"><input placeholder="Search this table..." oninput="filt(this,'t_tables')"><span class="cnt" id="t_tables_cnt">6 rows</span></div>
+<div class="wrap"><table id="t_tables"><thead><tr><th onclick="sortT(this)">Table</th><th onclick="sortT(this)">Role</th><th onclick="sortT(this)">Storage mode</th><th onclick="sortT(this)">Partition type</th><th onclick="sortT(this)">Columns</th><th onclick="sortT(this)">Calculated columns</th><th onclick="sortT(this)">Measures</th><th onclick="sortT(this)">Hierarchies</th><th onclick="sortT(this)">Hidden</th><th onclick="sortT(this)">Source(s)</th><th onclick="sortT(this)">Source objects</th><th onclick="sortT(this)">Description</th><th onclick="sortT(this)">Calculated table DAX</th></tr></thead><tbody>
+<tr><td>Escalations</td><td>Disconnected</td><td>import</td><td>m</td><td>1</td><td>0</td><td>0</td><td>0</td><td></td><td>SQL Server / Azure SQL: sql-dev.contoso.local  (parameter ServerName)</td><td>dbo.usp_GetEscalations</td><td></td><td></td></tr>
+<tr><td>FactAuth</td><td>Fact</td><td>import</td><td>m</td><td>2</td><td>0</td><td>1</td><td>0</td><td></td><td>SQL Server / Azure SQL: sql-dev.contoso.local  (parameter ServerName)</td><td>pa.Authorization, ref.StatusCode, dbo.DimProvider</td><td></td><td></td></tr>
+<tr><td>Legacy</td><td>Disconnected</td><td>import</td><td>m</td><td>1</td><td>0</td><td>0</td><td>0</td><td></td><td>ODBC (native query): dsn=TeradataHist</td><td>pa_hist.legacy_codes, pa_hist.code_map</td><td></td><td></td></tr>
+<tr><td>Members</td><td>Disconnected</td><td>directQuery</td><td>m</td><td>1</td><td>0</td><td>0</td><td>0</td><td></td><td>Snowflake: contoso.snowflakecomputing.com</td><td>CORE.DIM_MEMBER</td><td></td><td></td></tr>
+<tr><td>TAT</td><td>Dimension</td><td>import</td><td>m</td><td>1</td><td>0</td><td>0</td><td>0</td><td></td><td>SQL Server / Azure SQL: sql-dev.contoso.local  (parameter ServerName)</td><td>pa.Decision, pa.Authorization</td><td></td><td></td></tr>
+<tr><td>Targets</td><td>Disconnected</td><td>import</td><td>m</td><td>1</td><td>0</td><td>0</td><td>0</td><td></td><td>Excel workbook: C:\Data\Targets.xlsx</td><td>Targets</td><td></td><td></td></tr>
+</tbody></table></div></section>
+<section id="columns"><h2>Columns</h2><p class="intro">All columns incl. calculated columns and their DAX.</p>
+<div class="tools"><input placeholder="Search this table..." oninput="filt(this,'t_columns')"><span class="cnt" id="t_columns_cnt">7 rows</span></div>
+<div class="wrap"><table id="t_columns"><thead><tr><th onclick="sortT(this)">Table</th><th onclick="sortT(this)">Column</th><th onclick="sortT(this)">Type</th><th onclick="sortT(this)">Data type</th><th onclick="sortT(this)">Source column</th><th onclick="sortT(this)">Hidden</th><th onclick="sortT(this)">Format</th><th onclick="sortT(this)">Sort by</th><th onclick="sortT(this)">Summarize by</th><th onclick="sortT(this)">Data category</th><th onclick="sortT(this)">Display folder</th><th onclick="sortT(this)">Used in visuals/filters</th><th onclick="sortT(this)">Description</th><th onclick="sortT(this)">DAX expression</th></tr></thead><tbody>
+<tr><td>Escalations</td><td>CaseID</td><td>Data</td><td>string</td><td>CaseID</td><td></td><td></td><td></td><td></td><td></td><td></td><td>0</td><td></td><td></td></tr>
+<tr><td>FactAuth</td><td>AuthID</td><td>Data</td><td>int64</td><td>AuthID</td><td></td><td></td><td></td><td></td><td></td><td></td><td>0</td><td></td><td></td></tr>
+<tr><td>FactAuth</td><td>ProviderID</td><td>Data</td><td>int64</td><td>ProviderID</td><td></td><td></td><td></td><td></td><td></td><td></td><td>0</td><td></td><td></td></tr>
+<tr><td>Legacy</td><td>Code</td><td>Data</td><td>string</td><td>code</td><td></td><td></td><td></td><td></td><td></td><td></td><td>0</td><td></td><td></td></tr>
+<tr><td>Members</td><td>MemberID</td><td>Data</td><td>int64</td><td>MEMBER_ID</td><td></td><td></td><td></td><td></td><td></td><td></td><td>0</td><td></td><td></td></tr>
+<tr><td>TAT</td><td>AuthID</td><td>Data</td><td>int64</td><td>AuthID</td><td></td><td></td><td></td><td></td><td></td><td></td><td>0</td><td></td><td></td></tr>
+<tr><td>Targets</td><td>Target</td><td>Data</td><td>double</td><td>Target</td><td></td><td></td><td></td><td></td><td></td><td></td><td>0</td><td></td><td></td></tr>
+</tbody></table></div></section>
+<section id="measures"><h2>Measures (DAX)</h2><p class="intro">Every measure with complexity rating, detected patterns, dependency chain and source-to-measure lineage.</p>
+<div class="tools"><input placeholder="Search this table..." oninput="filt(this,'t_measures')"><span class="cnt" id="t_measures_cnt">1 rows</span></div>
+<div class="wrap"><table id="t_measures"><thead><tr><th onclick="sortT(this)">Table</th><th onclick="sortT(this)">Measure</th><th onclick="sortT(this)">Origin</th><th onclick="sortT(this)">Display folder</th><th onclick="sortT(this)">Format</th><th onclick="sortT(this)">Hidden</th><th onclick="sortT(this)">Complexity</th><th onclick="sortT(this)">Score</th><th onclick="sortT(this)">DAX</th><th onclick="sortT(this)">Patterns</th><th onclick="sortT(this)">Depends on measures</th><th onclick="sortT(this)">Dependency depth</th><th onclick="sortT(this)">Used by measures</th><th onclick="sortT(this)">Columns (full lineage)</th><th onclick="sortT(this)">Upstream tables</th><th onclick="sortT(this)">Upstream sources</th><th onclick="sortT(this)">Used in visuals/filters</th><th onclick="sortT(this)">Performance notes</th><th onclick="sortT(this)">Description</th></tr></thead><tbody>
+<tr><td>FactAuth</td><td>Total Auths</td><td>Model</td><td></td><td></td><td></td><td><span class="badge l1">★☆☆☆☆ Very Low</span></td><td>1.3</td><td><code>COUNTROWS(FactAuth)</code></td><td></td><td></td><td>0</td><td></td><td></td><td></td><td></td><td>0</td><td></td><td></td></tr>
+</tbody></table></div></section>
+<section id="sql_joins"><h2>Native SQL - joins</h2><p class="intro">Joins written inside native SQL, with join keys and the full ON condition.</p>
+<div class="tools"><input placeholder="Search this table..." oninput="filt(this,'t_sql_joins')"><span class="cnt" id="t_sql_joins_cnt">3 rows</span></div>
+<div class="wrap"><table id="t_sql_joins"><thead><tr><th onclick="sortT(this)">Query</th><th onclick="sortT(this)">Where in SQL</th><th onclick="sortT(this)">Join type</th><th onclick="sortT(this)">Left side</th><th onclick="sortT(this)">Right side</th><th onclick="sortT(this)">Join keys</th><th onclick="sortT(this)">Full ON condition</th></tr></thead><tbody>
+<tr><td>FactAuth</td><td>Main query</td><td>LEFT JOIN</td><td>pa.Authorization a</td><td>ref.StatusCode AS s</td><td>s.StatusCode = a.Status</td><td>s.StatusCode = a.Status</td></tr>
+<tr><td>Legacy</td><td>Main query</td><td>Comma join (implicit - condition in WHERE)</td><td>pa_hist.legacy_codes l</td><td>pa_hist.code_map AS m</td><td></td><td></td></tr>
+<tr><td>TAT</td><td>Main query (part 1)</td><td>INNER JOIN</td><td>d</td><td>agg</td><td>agg.Urgency = d.Urgency</td><td>agg.Urgency = d.Urgency</td></tr>
+</tbody></table></div></section>
+<section id="relationships"><h2>Relationships (model joins)</h2><p class="intro">Physical relationships = the joins the engine applies automatically. &#x27;From&#x27; is the many side.</p>
+<div class="tools"><input placeholder="Search this table..." oninput="filt(this,'t_relationships')"><span class="cnt" id="t_relationships_cnt">1 rows</span></div>
+<div class="wrap"><table id="t_relationships"><thead><tr><th onclick="sortT(this)">From (many side)</th><th onclick="sortT(this)">To (one side)</th><th onclick="sortT(this)">Cardinality</th><th onclick="sortT(this)">Cross-filter</th><th onclick="sortT(this)">Active</th><th onclick="sortT(this)">Activated by USERELATIONSHIP</th><th onclick="sortT(this)">Security filter</th><th onclick="sortT(this)">Join meaning</th></tr></thead><tbody>
+<tr><td>FactAuth[AuthID]</td><td>TAT[AuthID]</td><td>Many-to-one (*:1)</td><td>Single</td><td>Yes</td><td></td><td></td><td>Filters flow from TAT to FactAuth</td></tr>
+</tbody></table></div></section>
+<section id="joins"><h2>Joins in Power Query &amp; DAX</h2><p class="intro">Joins that happen outside model relationships: Power Query merges/appends and DAX lookups / virtual relationships (RELATED, LOOKUPVALUE, TREATAS, USERELATIONSHIP, CROSSFILTER, NATURAL*JOIN).</p>
+<div class="tools"><input placeholder="Search this table..." oninput="filt(this,'t_joins')"><span class="cnt" id="t_joins_cnt">4 rows</span></div>
+<div class="wrap"><table id="t_joins"><thead><tr><th onclick="sortT(this)">Query</th><th onclick="sortT(this)">Layer</th><th onclick="sortT(this)">Type</th><th onclick="sortT(this)">Left</th><th onclick="sortT(this)">Left keys</th><th onclick="sortT(this)">Right</th><th onclick="sortT(this)">Right keys</th><th onclick="sortT(this)">Join kind</th></tr></thead><tbody>
+<tr><td>FactAuth</td><td>Power Query</td><td>Merge (Table.NestedJoin)</td><td>Source</td><td>{&quot;ProviderID&quot;}</td><td>stgProvider</td><td>{&quot;ProviderID&quot;}</td><td>LeftOuter</td></tr>
+<tr><td>FactAuth</td><td>Native SQL (database)</td><td>LEFT JOIN</td><td>pa.Authorization a</td><td>s.StatusCode = a.Status</td><td>ref.StatusCode AS s</td><td></td><td>s.StatusCode = a.Status</td></tr>
+<tr><td>Legacy</td><td>Native SQL (database)</td><td>Comma join (implicit - condition in WHERE)</td><td>pa_hist.legacy_codes l</td><td></td><td>pa_hist.code_map AS m</td><td></td><td></td></tr>
+<tr><td>TAT</td><td>Native SQL (database)</td><td>INNER JOIN</td><td>d</td><td>agg.Urgency = d.Urgency</td><td>agg</td><td></td><td>agg.Urgency = d.Urgency</td></tr>
+</tbody></table></div></section>
+<section id="sql_filters"><h2>Native SQL - filters</h2><p class="intro">WHERE / HAVING / QUALIFY conditions applied in the database before data reaches Power BI.</p>
+<div class="tools"><input placeholder="Search this table..." oninput="filt(this,'t_sql_filters')"><span class="cnt" id="t_sql_filters_cnt">6 rows</span></div>
+<div class="wrap"><table id="t_sql_filters"><thead><tr><th onclick="sortT(this)">Query</th><th onclick="sortT(this)">Where in SQL</th><th onclick="sortT(this)">Clause</th><th onclick="sortT(this)">Condition</th></tr></thead><tbody>
+<tr><td>FactAuth</td><td>Main query</td><td>WHERE</td><td>a.ReceivedDate &gt;= &#x27;2024-01-01&#x27;</td></tr>
+<tr><td>FactAuth</td><td>Main query</td><td>WHERE</td><td>s.IsFinal = 1</td></tr>
+<tr><td>Legacy</td><td>Main query</td><td>WHERE</td><td>l.code = m.code</td></tr>
+<tr><td>TAT</td><td>CTE d</td><td>WHERE</td><td>Decision IS NOT NULL</td></tr>
+<tr><td>TAT</td><td>CTE agg</td><td>HAVING</td><td>COUNT(*) &gt; 10</td></tr>
+<tr><td>TAT</td><td>Main query (part 2)</td><td>WHERE</td><td>Status = &#x27;P&#x27;</td></tr>
+</tbody></table></div></section>
+<section id="findings"><h2>Findings &amp; recommendations</h2><p class="intro">Automatic best-practice review with a mitigation for each item.</p>
+<div class="tools"><input placeholder="Search this table..." oninput="filt(this,'t_findings')"><span class="cnt" id="t_findings_cnt">16 rows</span></div>
+<div class="wrap"><table id="t_findings"><thead><tr><th onclick="sortT(this)">Severity</th><th onclick="sortT(this)">Area</th><th onclick="sortT(this)">Finding</th><th onclick="sortT(this)">Object</th><th onclick="sortT(this)">Recommendation</th></tr></thead><tbody>
+<tr><td><span class="badge sevMedium">Medium</span></td><td>Data</td><td>Local / network file path in source</td><td>Targets</td><td>Local paths break scheduled refresh in the Service. Move the file to SharePoint/OneDrive or use a gateway + parameter.</td></tr>
+<tr><td><span class="badge sevMedium">Medium</span></td><td>SQL</td><td>Stored procedure call (dbo.usp_GetEscalations) - its logic is NOT visible in Power BI; document it from the database</td><td>Escalations</td><td>Review the native query (see &#x27;Native SQL queries&#x27;).</td></tr>
+<tr><td><span class="badge sevMedium">Medium</span></td><td>SQL</td><td>NOLOCK / READ UNCOMMITTED - can return dirty or duplicate rows</td><td>FactAuth</td><td>Review the native query (see &#x27;Native SQL queries&#x27;).</td></tr>
+<tr><td><span class="badge sevMedium">Medium</span></td><td>SQL</td><td>LEFT JOIN to &#x27;s&#x27; is turned into an INNER JOIN by WHERE s.IsFinal = 1 - move the condition into the ON clause if unmatched rows must be kept</td><td>FactAuth</td><td>Review the native query (see &#x27;Native SQL queries&#x27;).</td></tr>
+<tr><td><span class="badge sevLow">Low</span></td><td>DAX</td><td>1 measures have no format string</td><td>Total Auths</td><td>Set format strings so every visual shows consistent units.</td></tr>
+<tr><td><span class="badge sevLow">Low</span></td><td>SQL</td><td>Old-style comma joins - join conditions live in WHERE; rewrite with explicit JOIN ... ON</td><td>Legacy</td><td>Review the native query (see &#x27;Native SQL queries&#x27;).</td></tr>
+<tr><td><span class="badge sevInfo">Info</span></td><td>Data</td><td>Power Query steps after a native SQL query</td><td>FactAuth</td><td>Steps after a native query usually do not fold back to the database. Keep transformations in the SQL, or use Value.NativeQuery(..., [EnableFolding=true]) where the connector supports it.</td></tr>
+<tr><td><span class="badge sevInfo">Info</span></td><td>Data</td><td>Server name hard-coded</td><td>Members</td><td>Use Power Query parameters for server/database to switch Dev/Test/Prod easily.</td></tr>
+<tr><td><span class="badge sevInfo">Info</span></td><td>Governance</td><td>1 of 1 measures have no description</td><td></td><td>Descriptions surface as tooltips in the field list and in Copilot - add business definitions.</td></tr>
+<tr><td><span class="badge sevInfo">Info</span></td><td>Model</td><td>Table has no relationships</td><td>Escalations</td><td>Fine for slicer/parameter tables; otherwise it will not filter anything - check whether a relationship is missing.</td></tr>
+<tr><td><span class="badge sevInfo">Info</span></td><td>Model</td><td>Table has no relationships</td><td>Legacy</td><td>Fine for slicer/parameter tables; otherwise it will not filter anything - check whether a relationship is missing.</td></tr>
+<tr><td><span class="badge sevInfo">Info</span></td><td>Model</td><td>Table has no relationships</td><td>Members</td><td>Fine for slicer/parameter tables; otherwise it will not filter anything - check whether a relationship is missing.</td></tr>
+<tr><td><span class="badge sevInfo">Info</span></td><td>Model</td><td>Table has no relationships</td><td>Targets</td><td>Fine for slicer/parameter tables; otherwise it will not filter anything - check whether a relationship is missing.</td></tr>
+<tr><td><span class="badge sevInfo">Info</span></td><td>Model</td><td>Composite model (directQuery, import)</td><td></td><td>Check relationships between storage modes (limited relationships) and aggregation tables.</td></tr>
+<tr><td><span class="badge sevInfo">Info</span></td><td>SQL</td><td>ORDER BY in an import query has no effect on the model - remove to save database work</td><td>Legacy</td><td>Review the native query (see &#x27;Native SQL queries&#x27;).</td></tr>
+<tr><td><span class="badge sevInfo">Info</span></td><td>SQL</td><td>UNION (without ALL) removes duplicates - use UNION ALL if duplicates are impossible (faster)</td><td>TAT</td><td>Review the native query (see &#x27;Native SQL queries&#x27;).</td></tr>
+</tbody></table></div></section>
+<section id="perf_scorecard"><h2>Performance scorecard (which area needs improvement)</h2><p class="intro">Each area starts at 100 and loses points per issue (High 15, Medium 7, Low 3). Lowest scores = where to focus. No execution timings were supplied - scores are based on the report&#x27;s design. Add a Performance Analyzer export (--perf) for measured times.</p>
+<div class="tools"><input placeholder="Search this table..." oninput="filt(this,'t_perf_scorecard')"><span class="cnt" id="t_perf_scorecard_cnt">8 rows</span></div>
+<div class="wrap"><table id="t_perf_scorecard"><thead><tr><th onclick="sortT(this)">Area</th><th onclick="sortT(this)">Score /100</th><th onclick="sortT(this)">Status</th><th onclick="sortT(this)">Items</th><th onclick="sortT(this)">Biggest issue</th><th onclick="sortT(this)">Do this first</th></tr></thead><tbody>
+<tr><td>Data source &amp; native SQL</td><td>80</td><td><span class="badge l1">Good</span></td><td>4</td><td>Escalations: Stored procedure call (dbo.usp_GetEscalations)</td><td>Stored procedures / temp-table batches never fold and block incremental refresh. Replace with a view or a persisted table (or a dataflow) and select from it.</td></tr>
+<tr><td>Power Query (refresh)</td><td>68</td><td><span class="badge l3">Needs attention</span></td><td>4</td><td>FactAuth: Fact table(s) are fully reloaded on every refresh (no RangeStart/RangeEnd parameters)</td><td>Configure incremental refresh: add RangeStart/RangeEnd parameters, filter the date column with them (must fold), then set the policy on the table (e.g. keep 3 …</td></tr>
+<tr><td>Semantic model</td><td>85</td><td><span class="badge l1">Good</span></td><td>1</td><td>Members: 1 DirectQuery table(s) - every visual sends SQL to the source at view time</td><td>Import small dimensions or set them to Dual; add an Import aggregation table for the big fact; enable &#x27;query reduction&#x27; (Apply buttons on slicers/filters); lim…</td></tr>
+<tr><td>DAX measures</td><td>100</td><td><span class="badge l1">Good</span></td><td>0</td><td>-</td><td>-</td></tr>
+<tr><td>Report pages &amp; visuals</td><td>100</td><td><span class="badge l1">Good</span></td><td>0</td><td>-</td><td>-</td></tr>
+<tr><td>Filters &amp; slicers</td><td>100</td><td><span class="badge l1">Good</span></td><td>0</td><td>-</td><td>-</td></tr>
+<tr><td>Parameters &amp; refresh setup</td><td>97</td><td><span class="badge l1">Good</span></td><td>1</td><td>Development: No &#x27;row limit / dev mode&#x27; parameter</td><td>Optional: a RowLimit parameter used as TOP (@RowLimit) / Table.FirstN in DEV keeps Desktop fast while you build.</td></tr>
+<tr><td>Measured execution</td><td></td><td><span class="badge l2">Not measured</span></td><td>0</td><td>No Performance Analyzer file supplied</td><td>Record the report with Performance analyzer and re-run with --perf &lt;file&gt;.json</td></tr>
+</tbody></table></div></section>
+<section id="perf_plan"><h2>Performance optimisation plan</h2><p class="intro">Prioritised, specific optimisation techniques derived from the native SQL, Power Query, semantic model, DAX, visuals, filters and parameters (plus measured timings when supplied). P1 = high impact for reasonable effort.</p>
+<div class="tools"><input placeholder="Search this table..." oninput="filt(this,'t_perf_plan')"><span class="cnt" id="t_perf_plan_cnt">10 rows</span></div>
+<div class="wrap"><table id="t_perf_plan"><thead><tr><th onclick="sortT(this)">#</th><th onclick="sortT(this)">Priority</th><th onclick="sortT(this)">Area</th><th onclick="sortT(this)">Object</th><th onclick="sortT(this)">What we found</th><th onclick="sortT(this)">Optimisation technique</th><th onclick="sortT(this)">Expected impact</th><th onclick="sortT(this)">Effort</th></tr></thead><tbody>
+<tr><td>1</td><td><span class="badge l5">P1 - do first</span></td><td>Power Query (refresh)</td><td>FactAuth</td><td>Fact table(s) are fully reloaded on every refresh (no RangeStart/RangeEnd parameters)</td><td>Configure incremental refresh: add RangeStart/RangeEnd parameters, filter the date column with them (must fold), then set the policy on the table (e.g. keep 3 years, refresh last 7 days).</td><td><span class="badge l4">High</span></td><td>Medium</td></tr>
+<tr><td>2</td><td><span class="badge l5">P1 - do first</span></td><td>Semantic model</td><td>Members</td><td>1 DirectQuery table(s) - every visual sends SQL to the source at view time</td><td>Import small dimensions or set them to Dual; add an Import aggregation table for the big fact; enable &#x27;query reduction&#x27; (Apply buttons on slicers/filters); limit visuals per page; make sure the source is indexed.</td><td><span class="badge l4">High</span></td><td>Medium</td></tr>
+<tr><td>3</td><td><span class="badge l4">P2 - next</span></td><td>Power Query (refresh)</td><td>FactAuth</td><td>2 applied steps after a native SQL query</td><td>Steps after a native query do not fold, so Power BI does the work in memory. Move these transformations into the SQL, or use Value.NativeQuery(..., [EnableFolding=true]).</td><td><span class="badge l3">Medium</span></td><td>Low</td></tr>
+<tr><td>4</td><td><span class="badge l2">P3 - when time allows</span></td><td>Data source &amp; native SQL</td><td>Escalations</td><td>Stored procedure call (dbo.usp_GetEscalations)</td><td>Stored procedures / temp-table batches never fold and block incremental refresh. Replace with a view or a persisted table (or a dataflow) and select from it.</td><td><span class="badge l3">Medium</span></td><td>Medium</td></tr>
+<tr><td>5</td><td><span class="badge l2">P3 - when time allows</span></td><td>Data source &amp; native SQL</td><td>TAT</td><td>One of the heaviest native queries (complexity score 8.0)</td><td>Run it in SSMS / your SQL tool with SET STATISTICS IO, TIME ON and the actual execution plan; add missing indexes or move it into a database view owned by the data team.</td><td><span class="badge l3">Medium</span></td><td>Medium</td></tr>
+<tr><td>6</td><td><span class="badge l2">P3 - when time allows</span></td><td>Power Query (refresh)</td><td>FactAuth</td><td>Merge Source with stgProvider (LeftOuter join)</td><td>If both sides come from the same database, do the join in SQL / a view so it folds. If the merge only brings in descriptive columns, keep the tables separate and use a model relationship instead.</td><td><span class="badge l3">Medium</span></td><td>Medium</td></tr>
+<tr><td>7</td><td><span class="badge l2">P3 - when time allows</span></td><td>Data source &amp; native SQL</td><td>Legacy</td><td>ORDER BY in an import query</td><td>Remove it - the model does not keep row order.</td><td><span class="badge l1">Low</span></td><td>Low</td></tr>
+<tr><td>8</td><td><span class="badge l2">P3 - when time allows</span></td><td>Data source &amp; native SQL</td><td>TAT</td><td>UNION removes duplicates (extra sort)</td><td>Use UNION ALL when the parts cannot overlap.</td><td><span class="badge l1">Low</span></td><td>Low</td></tr>
+<tr><td>9</td><td><span class="badge l2">P3 - when time allows</span></td><td>Parameters &amp; refresh setup</td><td>Development</td><td>No &#x27;row limit / dev mode&#x27; parameter</td><td>Optional: a RowLimit parameter used as TOP (@RowLimit) / Table.FirstN in DEV keeps Desktop fast while you build.</td><td><span class="badge l1">Low</span></td><td>Low</td></tr>
+<tr><td>10</td><td><span class="badge l2">P3 - when time allows</span></td><td>Power Query (refresh)</td><td>Targets</td><td>File-based source (Excel workbook)</td><td>Files are parsed in full on every refresh. For large/shared files stage them once in a dataflow or a database table.</td><td><span class="badge l1">Low</span></td><td>Medium</td></tr>
+</tbody></table></div></section>
+<p style='color:#98a2b3;font-size:12px'>Complexity scores are heuristic indicators to prioritise review, not absolute truths. 'Possibly unused' only considers this report.</p></main></body></html>

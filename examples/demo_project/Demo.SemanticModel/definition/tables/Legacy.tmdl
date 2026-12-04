@@ -1,0 +1,13 @@
+table Legacy
+
+	column Code
+		dataType: string
+		sourceColumn: code
+
+	partition Legacy = m
+		mode: import
+		source =
+				let
+				    Source = Odbc.Query("dsn=TeradataHist", "select l.code, l.descr, count(*) cnt from pa_hist.legacy_codes l, pa_hist.code_map m where l.code = m.code group by l.code, l.descr order by 1")
+				in
+				    Source

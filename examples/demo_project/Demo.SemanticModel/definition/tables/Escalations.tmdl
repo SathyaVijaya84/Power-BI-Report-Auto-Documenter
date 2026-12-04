@@ -1,0 +1,13 @@
+table Escalations
+
+	column CaseID
+		dataType: string
+		sourceColumn: CaseID
+
+	partition Escalations = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(ServerName, DBName, [Query="EXEC dbo.usp_GetEscalations @From = '2024-01-01', @Region = 'EAST'"])
+				in
+				    Source

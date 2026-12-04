@@ -1,0 +1,25 @@
+table FactAuth
+
+	measure 'Total Auths' = COUNTROWS(FactAuth)
+
+	column AuthID
+		dataType: int64
+		sourceColumn: AuthID
+
+	column ProviderID
+		dataType: int64
+		sourceColumn: ProviderID
+
+	partition FactAuth = m
+		mode: import
+		source =
+				let
+				    SqlText = "SELECT a.AuthID, a.MemberID, a.ProviderID, a.ReceivedDate, a.Status, s.StatusDesc AS [Status Desc]#(lf)" &
+				              "FROM pa.Authorization a WITH (NOLOCK)#(lf)" &
+				              "LEFT JOIN ref.StatusCode s ON s.StatusCode = a.Status#(lf)" &
+				              "WHERE a.ReceivedDate >= '" & StartDate & "' AND s.IsFinal = 1",
+				    Source = Sql.Database(ServerName, DBName, [Query=SqlText, CommandTimeout=#duration(0,0,10,0)]),
+				    Merged = Table.NestedJoin(Source, {"ProviderID"}, stgProvider, {"ProviderID"}, "Prov", JoinKind.LeftOuter),
+				    Expanded = Table.ExpandTableColumn(Merged, "Prov", {"ProviderName"}, {"ProviderName"})
+				in
+				    Expanded

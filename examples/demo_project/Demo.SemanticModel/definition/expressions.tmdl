@@ -1,0 +1,13 @@
+expression ServerName = "sql-dev.contoso.local" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+expression DBName = "CLAIMS_DW" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+expression StartDate = "2024-01-01" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+expression stgProvider =
+		let
+		    Source = Sql.Database(ServerName, DBName),
+		    dbo_DimProvider = Source{[Schema="dbo",Item="DimProvider"]}[Data],
+		    #"Filtered Rows" = Table.SelectRows(dbo_DimProvider, each [IsActive] = 1)
+		in
+		    #"Filtered Rows"

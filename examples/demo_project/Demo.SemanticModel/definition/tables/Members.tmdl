@@ -1,0 +1,16 @@
+table Members
+
+	column MemberID
+		dataType: int64
+		sourceColumn: MEMBER_ID
+
+	partition Members = m
+		mode: directQuery
+		source =
+				let
+				    Source = Snowflake.Databases("contoso.snowflakecomputing.com", "ANALYTICS_WH"),
+				    DB = Source{[Name="MEMBER_DB",Kind="Database"]}[Data],
+				    Sch = DB{[Name="CORE",Kind="Schema"]}[Data],
+				    Tbl = Sch{[Name="DIM_MEMBER",Kind="Table"]}[Data]
+				in
+				    Tbl

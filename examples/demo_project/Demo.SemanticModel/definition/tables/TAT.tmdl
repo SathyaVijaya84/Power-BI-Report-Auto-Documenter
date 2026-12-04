@@ -1,0 +1,14 @@
+table TAT
+
+	column AuthID
+		dataType: int64
+		sourceColumn: AuthID
+
+	partition TAT = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(ServerName, DBName),
+				    Result = Value.NativeQuery(Source, "WITH d AS (#(lf)  SELECT AuthID, DATEDIFF(hour, ReceivedDate, DecisionDate) AS TAT_Hrs, Urgency#(lf)  FROM pa.Decision WHERE Decision IS NOT NULL#(lf)), agg AS (#(lf)  SELECT Urgency, AVG(TAT_Hrs) AS AvgTAT, COUNT(*) AS N FROM d GROUP BY Urgency HAVING COUNT(*) > 10#(lf))#(lf)SELECT d.AuthID, d.TAT_Hrs, CASE WHEN d.TAT_Hrs > agg.AvgTAT THEN 'Above avg' ELSE 'Below avg' END AS TAT_Band,#(lf)  RANK() OVER (PARTITION BY d.Urgency ORDER BY d.TAT_Hrs DESC) AS TAT_Rank#(lf)FROM d INNER JOIN agg ON agg.Urgency = d.Urgency#(lf)UNION#(lf)SELECT AuthID, NULL, 'Pending', NULL FROM pa.Authorization WHERE Status = 'P'", null, [EnableFolding=true])
+				in
+				    Result

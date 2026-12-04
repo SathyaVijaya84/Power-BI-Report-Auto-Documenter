@@ -1,0 +1,14 @@
+table Targets
+
+	column Target
+		dataType: double
+		sourceColumn: Target
+
+	partition Targets = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Data\Targets.xlsx"), null, true),
+				    Sheet = Source{[Item="Targets",Kind="Sheet"]}[Data]
+				in
+				    Sheet

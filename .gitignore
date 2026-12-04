@@ -1,0 +1,30 @@
+# --- Never commit real reports or anything generated from them ---
+*.pbix
+*.pbit
+*.pbip
+!examples/**/*.pbip
+*PerformanceData*.json
+*_documentation/
+*_documentation_csv/
+*.sqlitedb
+
+# --- Secrets ---
+.env
+*.key
+*.pem
+credentials*.json
+.claude/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# --- OS / editors ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

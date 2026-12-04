@@ -1,0 +1,3 @@
+relationship r1
+	fromColumn: FactAuth.AuthID
+	toColumn: TAT.AuthID

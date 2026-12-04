@@ -1,0 +1,5 @@
+# The core tool needs NO packages (Python 3.7+ standard library only).
+# Optional extras:
+pbixray      # read the semantic model / Power Query / native SQL inside .pbix files
+openpyxl     # Excel (.xlsx) output - otherwise CSV files are written
+sqlglot      # pretty-format native SQL and cross-check table names
